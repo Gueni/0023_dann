@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground: a receipt with a total line. 108dp canvas, art kept inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FBFAF4"
+        android:pathData="M39,33 Q39,30 42,30 H66 Q69,30 69,33 V78 L66,75.5 63,78 60,75.5 57,78 54,75.5 51,78 48,75.5 45,78 42,75.5 39,78 Z"/>
+    <path android:fillColor="#9FC9BF" android:pathData="M44,38h20v3h-20z M44,45h14v3h-14z M44,52h17v3h-17z"/>
+    <path android:fillColor="#11665A" android:pathData="M44,62h20v5h-20z"/>
+</vector>

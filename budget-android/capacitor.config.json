@@ -1,0 +1,6 @@
+{
+  "appId": "com.budgettracker.app",
+  "appName": "Budget Tracker",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ECF0EE" }
+}
