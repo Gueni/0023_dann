@@ -143,17 +143,32 @@ const downloads = {
   },
 };
 
+// Status bar follows the page: the purple band on Today, the page background elsewhere.
+let lastBar = "";
+function toHex(c) {
+  const m = String(c).match(/d+(.d+)?/g);
+  if (!m || m.length < 3) return null;
+  return "#" + m.slice(0, 3).map((n) => Math.round(+n).toString(16).padStart(2, "0")).join("");
+}
+function setBar(color) {
+  const hex = toHex(color);
+  if (!hex || hex === lastBar) return;
+  lastBar = hex;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const light = 0.299 * r + 0.587 * g + 0.114 * b > 150;
+  StatusBar.setBackgroundColor({ color: hex }).catch(() => {});
+  StatusBar.setStyle({ style: light ? Style.Light : Style.Dark }).catch(() => {});
+}
 function themeBars() {
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-  StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light }).catch(() => {});
-  StatusBar.setBackgroundColor({ color: dark ? "#0B1110" : "#ECF0EE" }).catch(() => {});
+  const band = document.querySelector(".band");
+  setBar(getComputedStyle(band || document.body).backgroundColor);
 }
 
 window.NativeCaps = {
   async init() {
     makeClient();
     themeBars();
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeBars);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(themeBars, 50));
     App.addListener("backButton", () => {
       if (!(window.__btBack && window.__btBack())) App.exitApp();
     });
@@ -162,6 +177,7 @@ window.NativeCaps = {
     return { sample: sample(), downloads, camera: takePhotos, user: null, db: null, assets: null };
   },
   sample,
+  themeBars,
   getKey: () => ls.get(KEY),
   getModel: () => ls.get(MODEL) || "best",
   setModel: (m) => ls.set(MODEL, m === "fast" ? "fast" : ""),
